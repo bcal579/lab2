@@ -1,0 +1,212 @@
+Answers file: Text indexing
+===========================
+
+Replace the placeholders "..." with your answers.
+
+
+0. Who are the group members?
+
+...
+
+00. Did you run your tests using PyPy?  ...
+(You can answer "no" if you don't know about PyPy)
+
+
+Part 1: Perform some linear searches
+------------------------------------
+
+Search for the following strings using the linear search option,
+in the largest text file you have (e.g., bnc-larger.txt.gz).
+
+For each search, write down how many matches you get and how long time each query takes.
+(If there are many matches it's enough if you just write that there are many of them.)
+
+1a. Search for "and":
+
+Text file:   ...
+N:o matches: ...
+Query time:  ... seconds
+
+
+1b. Search for "20th-century":
+
+Text file:   ...
+N:o matches: ...
+Query time:  ... seconds
+
+
+1c. Search for "this-does-not-exist":
+
+Text file:   ...
+N:o matches: ...
+Query time:  ... seconds
+
+
+Part 2: Create a suffix array manually
+--------------------------------------
+
+2a. Create a suffix array from the string "SIRAPIPARIS".
+    How does it look?
+
+...
+
+
+2b. Now create a suffix array from the string "AAAAAAAAAA".
+    How does it look?
+
+...
+
+
+Part 3: Insertion sort
+----------------------
+
+3a. How long does it take to insertion sort the suffix array for the following files?
+
+bnc-tinyest:  ... s
+bnc-tinyer:   ... s
+bnc-tiny:     ... s
+bnc-smallest: ... s  (optional)
+
+
+Part 4: Quicksort
+-----------------
+
+4a. How long time does it take to quicksort the suffix array for the following files?
+
+
+bnc-smaller:  ... s
+bnc-small:    ... s
+bnc-medium:   ... s
+
+
+Part 5: Binary search in the suffix array
+-----------------------------------------
+
+5a. Why do you think the search results are not shown in increasing order of position?
+
+...
+
+
+5b. How long time does it take to search for a non-existing string in the largest
+    text file, using linear search and binary search, respectively?
+    (Don't include the time it takes to read the text and the index.)
+
+Text file:     ...
+Linear search: ... s
+Binary search: ... s
+
+
+Part 6 (optional): Multi-key quicksort
+--------------------------------------
+
+6a (optional).
+How long time does it take for quicksort and multi-key quicksort, respectively,
+to sort the suffix array for the following files?
+(You can of course take the quicksort timings from part 4 above)
+
+
+bnc-smaller:  ... s (quicksort),  ... s (multikey)
+bnc-medium:   ... s (quicksort),  ... s (multikey)
+bnc-large:    ... s (quicksort),  ... s (multikey)
+
+
+
+Part 7: Empirical complexity analysis
+-------------------------------------
+
+Determine empirically the *asymptotic average-case complexity* of your three sorting implementations.
+You can, e.g., do your use a curve fitting tool such as the `scipy` package in Python, or an online tool such as <http://curve.fit/>
+Below:
+* "Predicted complexity" is the order of growth predicted by theory (no justification needed),
+* "actual complexity" is the order of growth you determined empirically.
+
+7a. InsertionSort
+
+Predicted complexity: ...
+Actual complexity:   ...
+
+How did you determine this?
+
+...
+
+
+7b. Quicksort
+
+Predicted complexity: ...
+Actual complexity:    ...
+
+How did you determine this?
+
+...
+
+
+7c (optional). MultikeyQuicksort
+
+Predicted complexity: ...
+Actual complexity:    ...
+
+How did you determine this?
+
+...
+
+
+7d. Finally, vary the size of the alphabet. You can do this for only quicksort if you want.
+    How does the sorting time change depending on the size of the alphabet?
+    (Note: don't try 1-letter alphabets for this question.)
+
+How much faster/slower is it if you use ten letters (e.g. "ABCDEFGHIK"),
+as compared to a 4-letter alphabet?
+
+...
+
+How much faster/slower is it if you use only two letters (e.g., "AB"),
+as compared to a 4-letter alphabet?
+
+...
+
+
+7e. Why do you think sorting becomes faster/slower when you use different alphabet sizes?
+
+...
+
+
+7f (optional). Now you can try a 1-letter alphabet (e.g. "A") if you want.
+
+What happens when you sort a text consisting of only "A"s?
+
+...
+
+Why do you think it behaves so much different from other alphabet sizes?
+
+...
+
+
+Appendix: general information
+-----------------------------
+
+A1. How many hours did you spend on the assignment?
+
+...
+
+
+A2. Do you know of any bugs or limitations?
+
+...
+
+
+A3. Did you collaborate with any other students on this lab?
+    If so, write with whom and in what way you collaborated.
+    Also list any resources (including the web) you have used in creating your design.
+
+...
+
+
+A4. Did you encounter any serious problems?
+
+...
+
+
+A5. Do you have other comments or feedback?
+
+...
+
