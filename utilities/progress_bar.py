@@ -1,3 +1,4 @@
+from __future__ import annotations
 from sys import stderr
 from time import time
 from typing import TypeVar

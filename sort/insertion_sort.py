@@ -1,3 +1,4 @@
+from __future__ import annotations
 from .index_sorter import IndexSorter
 from utilities.progress_bar import ProgressBar
 
@@ -11,8 +12,10 @@ class InsertionSort(IndexSorter):
 
         for i in ProgressBar(range(len(suffix_array)), description="Insertion sorting"):
             #---------- TASK 3: Insertion sort ------------------------------#
-            # TODO: Replace these lines with your solution!
-            raise NotImplementedError("Not yet implemented")
+            j = i
+            while j > 0 and compare_suffixes(suffix_array[j - 1], suffix_array[j]) > 0:
+                swap(j - 1, j)
+                j -= 1
             #---------- END TASK 3 ------------------------------------------#
 
             # When debugging, print an excerpt of the suffix array.

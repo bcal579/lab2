@@ -1,3 +1,4 @@
+from __future__ import annotations
 from functools import cmp_to_key
 
 from .index_sorter import IndexSorter

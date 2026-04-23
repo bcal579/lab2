@@ -1,3 +1,4 @@
+from __future__ import annotations
 from typing import Any
 from collections.abc import Callable
 
@@ -14,13 +15,18 @@ class Quicksort(IndexSorter):
 
     def __init__(self, text: str, pivot_selector: str = "middle"):
         super().__init__(text)
-        match pivot_selector:
-            case "first":    self.pivot_selector = self.take_first
-            case "middle":   self.pivot_selector = self.take_middle
-            case "random":   self.pivot_selector = self.take_random
-            case "median":   self.pivot_selector = self.take_median3
-            case "adaptive": self.pivot_selector = self.take_adaptive
-            case _:          raise ValueError(f"Unknown pivot selector: {pivot_selector}")
+        if pivot_selector == "first":
+            self.pivot_selector = self.take_first
+        elif pivot_selector == "middle":
+            self.pivot_selector = self.take_middle
+        elif pivot_selector == "random":
+            self.pivot_selector = self.take_random
+        elif pivot_selector == "median":
+            self.pivot_selector = self.take_median3
+        elif pivot_selector == "adaptive":
+            self.pivot_selector = self.take_adaptive
+        else:
+            raise ValueError(f"Unknown pivot selector: {pivot_selector}")
 
     def sort_index(self):
         size = len(self.suffix_array)
@@ -41,11 +47,12 @@ class Quicksort(IndexSorter):
             self.progress_bar.set_value(start)
 
         #---------- TASK 4: Quicksort ---------------------------------------#
-        # TODO: Replace these lines with your solution!
-        # Hints:
-        # * Make use of the method `partition` below.
-        # * Don't forget about the base case!
-        raise NotImplementedError("Not yet implemented")
+        if size <= 1:
+            return
+        
+        pivot_final = self.partition(start, end)
+        self.quicksort(start, pivot_final)
+        self.quicksort(pivot_final + 1, end)
         #---------- END TASK 4 ----------------------------------------------#
 
     def partition(self, start: int, end: int) -> int:
@@ -78,8 +85,21 @@ class Quicksort(IndexSorter):
         new_pivot_index: int
 
         #---------- TASK 4: Quicksort ----------------------------------------#
-        # TODO: Replace these lines with your solution!
-        raise NotImplementedError("Not yet implemented")
+        while True:
+            while lo <= hi and compare_suffixes(suffix_array[lo], pivot_suffix) < 0:
+                lo += 1
+            while lo <= hi and compare_suffixes(suffix_array[hi], pivot_suffix) > 0:
+                hi -= 1
+            
+            if lo <= hi:
+                swap(lo, hi)
+                lo += 1
+                hi -= 1
+            else:
+                break
+        
+        swap(start, hi)
+        new_pivot_index = hi
         #---------- END TASK 4 -----------------------------------------------#
 
         # When debugging, print an excerpt of the suffix array.

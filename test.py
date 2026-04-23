@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+from __future__ import annotations
 
 # A file for testing your implementations.
 # Change this code however you want.
@@ -9,7 +10,7 @@
 
 def test():
     ## Select which test you want to perform by (un)commenting these lines:
-    # test_sort()
+    test_sort()
     test_binary_search()
 
 

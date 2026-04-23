@@ -1,3 +1,4 @@
+from __future__ import annotations
 from .quicksort import Quicksort
 from utilities.progress_bar import ProgressBar
 
@@ -25,11 +26,15 @@ class MultikeyQuicksort(Quicksort):
             self.progress_bar.set_value(start)
 
         #---------- TASK 6 (optional): Multikey quicksort --------------------#
-        # TODO: Replace these lines with your solution!
-        # Hints:
-        # - Make use of the `multikey_partition` method below.
-        # - Don't forget about the base case.
-        raise NotImplementedError("Not yet implemented")
+        if size <= 1:
+            return
+        
+        mid_start, mid_end = self.multikey_partition(start, end, offset)
+        
+        self.multikey_quicksort(start, mid_start, offset)
+        if self.get_char(self.suffix_array[mid_start] + offset) != "":
+            self.multikey_quicksort(mid_start, mid_end, offset + 1)
+        self.multikey_quicksort(mid_end, end, offset)
         #---------- END TASK 6 -----------------------------------------------#
 
     def multikey_partition(self, start: int, end: int, offset: int) -> tuple[int, int]:
@@ -63,8 +68,25 @@ class MultikeyQuicksort(Quicksort):
         middle_end = end
 
         #---------- TASK 6 (optional): Multikey quicksort --------------------#
-        # TODO: Replace these lines with your solution!
-        raise NotImplementedError("Not yet implemented")
+        middle_start = start + 1
+        curr = start + 1
+        hi = end - 1
+        
+        while curr <= hi:
+            char_curr = get_char(suffix_array[curr] + offset)
+            if char_curr < pivot_char:
+                swap(middle_start, curr)
+                middle_start += 1
+                curr += 1
+            elif char_curr == pivot_char:
+                curr += 1
+            else:
+                swap(curr, hi)
+                hi -= 1
+                
+        middle_start -= 1
+        swap(start, middle_start)
+        middle_end = curr
         #---------- END TASK 6 -----------------------------------------------#
 
         # When debugging, print an excerpt of the suffix array.

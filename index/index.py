@@ -1,3 +1,4 @@
+from __future__ import annotations
 import pickle
 import gzip
 from pathlib import Path
@@ -32,12 +33,16 @@ class Index:
     def build(self, sorter: str, pivot_selector: str = ""):
         """Builds the search index by calling a given sorting algorithm."""
         suffix_sorter: IndexSorter
-        match sorter:
-            case "builtin": suffix_sorter = BuiltinSort(self.text)
-            case "insertion": suffix_sorter = InsertionSort(self.text)
-            case "quicksort": suffix_sorter = Quicksort(self.text, pivot_selector)
-            case "multikey": suffix_sorter = MultikeyQuicksort(self.text, pivot_selector)
-            case _: raise ValueError(f"Unknown sorting algorithm: {sorter}")
+        if sorter == "builtin":
+            suffix_sorter = BuiltinSort(self.text)
+        elif sorter == "insertion":
+            suffix_sorter = InsertionSort(self.text)
+        elif sorter == "quicksort":
+            suffix_sorter = Quicksort(self.text, pivot_selector)
+        elif sorter == "multikey":
+            suffix_sorter = MultikeyQuicksort(self.text, pivot_selector)
+        else:
+            raise ValueError(f"Unknown sorting algorithm: {sorter}")
         suffix_sorter.build_index()
         self.suffix_array = suffix_sorter.suffix_array
 

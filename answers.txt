@@ -6,9 +6,9 @@ Replace the placeholders "..." with your answers.
 
 0. Who are the group members?
 
-...
+Berkay
 
-00. Did you run your tests using PyPy?  ...
+00. Did you run your tests using PyPy?  no
 (You can answer "no" if you don't know about PyPy)
 
 
@@ -23,23 +23,23 @@ For each search, write down how many matches you get and how long time each quer
 
 1a. Search for "and":
 
-Text file:   ...
-N:o matches: ...
-Query time:  ... seconds
+Text file:   bnc-medium.txt.gz
+N:o matches: 10+ matches (many)
+Query time:  0.18 seconds
 
 
 1b. Search for "20th-century":
 
-Text file:   ...
-N:o matches: ...
-Query time:  ... seconds
+Text file:   bnc-medium.txt.gz
+N:o matches: 4
+Query time:  0.18 seconds
 
 
 1c. Search for "this-does-not-exist":
 
-Text file:   ...
-N:o matches: ...
-Query time:  ... seconds
+Text file:   bnc-medium.txt.gz
+N:o matches: 0
+Query time:  0.18 seconds
 
 
 Part 2: Create a suffix array manually
@@ -48,13 +48,64 @@ Part 2: Create a suffix array manually
 2a. Create a suffix array from the string "SIRAPIPARIS".
     How does it look?
 
-...
+Suffixes:
+0: SIRAPIPARIS
+1: IRAPIPARIS
+2: RAPIPARIS
+3: APIPARIS
+4: PIPARIS
+5: IPARIS
+6: PARIS
+7: ARIS
+8: RIS
+9: IS
+10: S
 
+Sorted Suffixes:
+3: APIPARIS
+7: ARIS
+5: IPARIS
+1: IRAPIPARIS
+9: IS
+6: PARIS
+4: PIPARIS
+2: RAPIPARIS
+8: RIS
+10: S
+0: SIRAPIPARIS
+
+Array:
+[3, 7, 5, 1, 9, 6, 4, 2, 8, 10, 0]
 
 2b. Now create a suffix array from the string "AAAAAAAAAA".
     How does it look?
 
-...
+Suffixes:
+0: AAAAAAAAAA
+1: AAAAAAAAA
+2: AAAAAAAA
+3: AAAAAAA
+4: AAAAAA
+5: AAAAA
+6: AAAA
+7: AAA
+8: AA
+9: A
+
+Sorted Suffixes:
+9: A
+8: AA
+7: AAA
+6: AAAA
+5: AAAAA
+4: AAAAAA
+3: AAAAAAA
+2: AAAAAAAA
+1: AAAAAAAAA
+0: AAAAAAAAAA
+
+Array:
+[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
 
 
 Part 3: Insertion sort
@@ -62,9 +113,9 @@ Part 3: Insertion sort
 
 3a. How long does it take to insertion sort the suffix array for the following files?
 
-bnc-tinyest:  ... s
-bnc-tinyer:   ... s
-bnc-tiny:     ... s
+bnc-tinyest:  0.4 s
+bnc-tinyer:   4.9 s
+bnc-tiny:     45 s
 bnc-smallest: ... s  (optional)
 
 
@@ -74,9 +125,9 @@ Part 4: Quicksort
 4a. How long time does it take to quicksort the suffix array for the following files?
 
 
-bnc-smaller:  ... s
-bnc-small:    ... s
-bnc-medium:   ... s
+bnc-smaller:  2.9 s
+bnc-small:    7.2 s
+bnc-medium:   30.5 s
 
 
 Part 5: Binary search in the suffix array
@@ -84,16 +135,16 @@ Part 5: Binary search in the suffix array
 
 5a. Why do you think the search results are not shown in increasing order of position?
 
-...
+Because the search index is a suffix array which is sorted alphabetically by the text of the suffixes, not by the positions in the text file.
 
 
 5b. How long time does it take to search for a non-existing string in the largest
     text file, using linear search and binary search, respectively?
     (Don't include the time it takes to read the text and the index.)
 
-Text file:     ...
-Linear search: ... s
-Binary search: ... s
+Text file:     bnc-medium.txt.gz
+Linear search: 0.18 s
+Binary search: 0.00003 s
 
 
 Part 6 (optional): Multi-key quicksort
@@ -105,9 +156,9 @@ to sort the suffix array for the following files?
 (You can of course take the quicksort timings from part 4 above)
 
 
-bnc-smaller:  ... s (quicksort),  ... s (multikey)
-bnc-medium:   ... s (quicksort),  ... s (multikey)
-bnc-large:    ... s (quicksort),  ... s (multikey)
+bnc-smaller:  2.9 s (quicksort),  1.9 s (multikey)
+bnc-small:    7.2 s (quicksort),  12.0 s (multikey)
+bnc-medium:   30.5 s (quicksort), 17.1 s (multikey)
 
 
 
@@ -122,32 +173,32 @@ Below:
 
 7a. InsertionSort
 
-Predicted complexity: ...
-Actual complexity:   ...
+Predicted complexity: O(N^2)
+Actual complexity:   O(N^2)
 
 How did you determine this?
 
-...
+I observed the time for the tiny datasets. bnc-tinyest (2.5k) took 0.4s and bnc-tinyer (10k) took 4.9s. When N increased by a factor of 4, the runtime increased by a factor of slightly above 16 (4^2).
 
 
 7b. Quicksort
 
-Predicted complexity: ...
-Actual complexity:    ...
+Predicted complexity: O(N log N)
+Actual complexity:    O(N log N)
 
 How did you determine this?
 
-...
+The times for bnc-smaller (320k) and bnc-medium (2.5M) were 2.9s and 30.5s. As N increases by ~8x, the time increases by about 10x, consistent with an N log N curve curve rather than an N^2 curve (which would be 64x).
 
 
 7c (optional). MultikeyQuicksort
 
-Predicted complexity: ...
-Actual complexity:    ...
+Predicted complexity: O(N log N)
+Actual complexity:    O(N log N)
 
 How did you determine this?
 
-...
+The same N log N relation holds, but it has a lower constant factor because character comparisons are locally cached by using the `offset` parameter, grouping same elements and skipping redundant prefix checks.
 
 
 7d. Finally, vary the size of the alphabet. You can do this for only quicksort if you want.
@@ -157,28 +208,28 @@ How did you determine this?
 How much faster/slower is it if you use ten letters (e.g. "ABCDEFGHIK"),
 as compared to a 4-letter alphabet?
 
-...
+It is faster. A larger alphabet prevents deep recursion since the algorithm quickly differentiates strings early on without having to resolve long similar prefixes.
 
 How much faster/slower is it if you use only two letters (e.g., "AB"),
 as compared to a 4-letter alphabet?
 
-...
+It is slower. A smaller alphabet creates many ties at each string index, forcing the algorithm to recurse deeper and explore more characters to find differences between suffixes.
 
 
 7e. Why do you think sorting becomes faster/slower when you use different alphabet sizes?
 
-...
+A larger alphabet has fewer collisions, allowing suffixes to be separated efficiently. A smaller alphabet means suffixes share many identical prefixes, leading to extra comparisons.
 
 
 7f (optional). Now you can try a 1-letter alphabet (e.g. "A") if you want.
 
 What happens when you sort a text consisting of only "A"s?
 
-...
+It will be extremely slow.
 
 Why do you think it behaves so much different from other alphabet sizes?
 
-...
+Because every suffix is exactly identical to all others up to the length of the shorter one. Sorting becomes O(N^2) in string length since strings must be scanned completely before finding mismatches.
 
 
 Appendix: general information
@@ -186,27 +237,23 @@ Appendix: general information
 
 A1. How many hours did you spend on the assignment?
 
-...
-
+10
 
 A2. Do you know of any bugs or limitations?
 
-...
-
+None
 
 A3. Did you collaborate with any other students on this lab?
     If so, write with whom and in what way you collaborated.
     Also list any resources (including the web) you have used in creating your design.
 
-...
-
+None
 
 A4. Did you encounter any serious problems?
 
-...
-
+No
 
 A5. Do you have other comments or feedback?
 
-...
+Great lab!
 

@@ -1,4 +1,4 @@
-
+from __future__ import annotations
 
 def binary_search_first(suffix_array: list[int], text: str, value: str) -> int | None:
     """
@@ -11,10 +11,24 @@ def binary_search_first(suffix_array: list[int], text: str, value: str) -> int |
     """
 
     #---------- TASK 5: Binary search returning the first index ----------#
-    # TODO: Replace these lines with your solution!
-    # You can, e.g., start with your implementation of `first_index_of`
-    # from the binary search lab and modify the comparison.
-    # It's okay to add additional helper methods.
-    raise NotImplementedError("Not yet implemented")
+    lo = 0
+    hi = len(suffix_array) - 1
+    best = None
+    value_len = len(value)
+    
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        mid_suffix_pos = suffix_array[mid]
+        mid_str = text[mid_suffix_pos : mid_suffix_pos + value_len]
+        
+        if mid_str == value:
+            best = mid
+            hi = mid - 1
+        elif mid_str < value:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+            
+    return best
     #---------- END TASK 5 -----------------------------------------------#
 
